@@ -57,11 +57,9 @@
     - role: nfs-samba
       tags: [samba]
 
-- name: VPN / tunnel hosts
+- name: VPN hosts
   hosts: vpn
   become: true
   roles:
-    - role: cloudflared
-      tags: [cloudflared, networking]
     - role: wireguard-host
       tags: [wireguard, networking]

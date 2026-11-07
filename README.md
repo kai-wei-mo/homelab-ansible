@@ -16,7 +16,7 @@ inventory/
       main.yaml                 # vars for every host (ssh user, tailscale on, ...)
       vault.yaml                # secrets, ansible-vault ENCRYPTED (safe to commit)
     k3s.yaml                    # vars for k3s_servers + k3s_agents (argocd on servers)
-    vpn.yaml                    # vars for the `vpn` group (cloudflared, wireguard)
+    vpn.yaml                    # vars for the `vpn` group (wireguard)
   host_vars/
     xps13-9350.yaml             # per-host overrides
     ...
