@@ -1,7 +1,4 @@
 ---
-# Join this host as a k3s worker. Uses the server's embedded containerd, so
-# Docker (Pterodactyl Wings) can keep running on the same machine.
-
 - name: Require a k3s server in inventory
   ansible.builtin.assert:
     that:

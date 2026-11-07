@@ -74,7 +74,7 @@ ssh-copy-id -i ~/.ssh/ansible_key ansible@<server-ip>
 ```
 
 Then add the host to `inventory/hosts.yaml` (under `all.hosts` plus whichever
-groups it serves in: `k3s_servers` / `k3s_agents`, `nas`, `vpn`, `wings`),
+groups it serves in: `k3s_servers` / `k3s_agents`, `nas`, `vpn`),
 optionally create `inventory/host_vars/<hostname>.yaml`, and run:
 
 ```bash
