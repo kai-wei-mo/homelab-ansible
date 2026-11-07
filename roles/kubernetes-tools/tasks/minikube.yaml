@@ -1,5 +1,4 @@
 ---
-# Install Minikube
 - name: Download Minikube
   get_url:
     url: https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64

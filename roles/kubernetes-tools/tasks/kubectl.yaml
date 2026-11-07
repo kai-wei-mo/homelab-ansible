@@ -1,5 +1,4 @@
 ---
-# Install kubectl
 - name: Get latest stable kubectl version
   uri:
     url: https://dl.k8s.io/release/stable.txt

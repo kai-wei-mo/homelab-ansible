@@ -2,8 +2,7 @@
 argocd_url: https://argocd.home.chaewon.io
 argocd_core_infra_repo_url: https://github.com/kai-wei-mo/homelab-core-infra.git
 
-# bcrypt hash of the Argo CD admin password (generate: argocd account bcrypt --password '...')
+# generate: argocd account bcrypt --password '...'
 argocd_admin_password_bcrypt: ""
 
-# GitHub PAT with read access to the core-infra repo.
 argocd_repo_github_pat: ""

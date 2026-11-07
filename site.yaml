@@ -1,8 +1,4 @@
 ---
-# Run everything:            ansible-playbook site.yaml
-# Only one host:             ansible-playbook site.yaml --limit xps13-9350
-# Only tailscale:            ansible-playbook site.yaml --tags tailscale
-
 - name: Base setup (every host)
   hosts: all
   become: true
@@ -21,8 +17,6 @@
       tags: [kube-tools]
     - role: tailscale-host
       tags: [tailscale, networking]
-    # - role: node-exporter  # keep disabled if using k8s node-exporter
-    #   tags: [monitoring]
 
 - name: Local storage mounts
   hosts: nas
@@ -51,9 +45,6 @@
   hosts: nas
   become: true
   roles:
-    # prefer Samba for both Windows and Mac clients
-    # - role: nfs
-    #   tags: [nfs]
     - role: nfs-samba
       tags: [samba]
 

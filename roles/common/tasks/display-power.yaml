@@ -1,6 +1,4 @@
 ---
-# Blank the console panel and keep GUI off (host-gated via display_power_off).
-
 - name: Read current systemd default target
   ansible.builtin.command: systemctl get-default
   register: display_power_current_default

@@ -1,5 +1,4 @@
 ---
-# Setup boot scripts
 - name: Check if boot repo exists
   stat:
     path: "{{ ansible_facts['env']['HOME'] }}/boot"

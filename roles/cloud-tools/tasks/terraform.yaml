@@ -1,6 +1,4 @@
 ---
-# Install Terraform
-
 - name: Desired Terraform version
   set_fact:
     terraform_version: "1.14.3"

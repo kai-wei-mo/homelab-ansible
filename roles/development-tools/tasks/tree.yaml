@@ -1,5 +1,4 @@
 ---
-# Install tree
 - name: Install tree
   apt:
     name: tree

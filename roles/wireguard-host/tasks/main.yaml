@@ -20,7 +20,7 @@
           - wireguard-tools
           - curl
         state: present
-        update_cache: "{{ wireguard_host_apt_update_cache | bool }}"
+        update_cache: true
 
     - name: Deploy WireGuard killswitch script
       when: wireguard_killswitch_enabled | bool

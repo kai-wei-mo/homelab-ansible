@@ -7,8 +7,7 @@ Wants=getty@tty1.service
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-# Blank/power down the VT; zero every backlight (Intel panel on XPS 13).
-ExecStart=/bin/sh -c 'setterm --blank force --powerdown 1 </dev/tty1 >/dev/tty1 2>/dev/null || true; for b in /sys/class/backlight/*/brightness; do [ -w "$b" ] && echo 0 > "$b" || true; done'
+ExecStart=/bin/sh -c 'if [ -c /dev/tty1 ]; then setterm --blank force --powerdown 1 </dev/tty1 >/dev/tty1; fi; for b in /sys/class/backlight/*/brightness; do [ -e "$b" ] || continue; echo 0 > "$b"; done'
 
 [Install]
 WantedBy=multi-user.target

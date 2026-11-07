@@ -20,7 +20,7 @@ default route. Ansible also asserts `ip route get 1.1.1.1` uses `wg0` and that
 
 ```bash
 sudo /etc/wireguard/killswitch.sh status
-sudo /etc/wireguard/killswitch.sh stop   # intentional disable only
+sudo /etc/wireguard/killswitch.sh disarm
 ```
 
 ## NAT-PMP port forwarding (Proton)

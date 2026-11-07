@@ -1,6 +1,4 @@
 ---
-# Install AWS CLI
-
 - name: Desired AWS CLI version
   set_fact:
     awscli_version: "2.32.23"

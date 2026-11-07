@@ -57,6 +57,24 @@
               Serving TCP {{ k3s_apiserver_port | default(6443) }} steals the
               bind k3s needs, and k3s will fail to restart.
 
+        - name: Clear Tailscale Serve on the k3s apiserver bind port
+          ansible.builtin.command:
+            argv:
+              - tailscale
+              - serve
+              - --tcp={{ k3s_apiserver_port | default(6443) }}
+              - "off"
+          become: true
+          register: tailscale_serve_apiserver_bind_off
+          changed_when: >-
+            tailscale_serve_apiserver_bind_off.rc == 0
+            and (tailscale_serve_apiserver_bind_off.stdout | default('') | length > 0
+                 or tailscale_serve_apiserver_bind_off.stderr | default('') | length > 0)
+          failed_when: >-
+            tailscale_serve_apiserver_bind_off.rc != 0
+            and ('does not exist' not in (tailscale_serve_apiserver_bind_off.stderr | default('')))
+            and ('no serve' not in (tailscale_serve_apiserver_bind_off.stderr | default('') | lower))
+
         - name: Enable tailscale serve for k3s apiserver
           ansible.builtin.command:
             argv:

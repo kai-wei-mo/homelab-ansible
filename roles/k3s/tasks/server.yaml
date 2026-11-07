@@ -71,26 +71,6 @@
   args:
     creates: /usr/local/bin/k3s
 
-# Tailscale Serve on :6443 binds 100.x:6443 in the kernel. k3s listens on
-# *:6443, so a leftover Serve from an older playbook makes restart fail.
-- name: Stop Tailscale Serve on the k3s apiserver port
-  when:
-    - k3s_server_config.changed
-    - k3s_binary.stat.exists
-  ansible.builtin.command:
-    argv:
-      - tailscale
-      - serve
-      - --tcp={{ k3s_apiserver_port | default(6443) }}
-      - off
-  become: true
-  register: k3s_tailscale_serve_off
-  changed_when: >-
-    k3s_tailscale_serve_off.rc == 0
-    and (k3s_tailscale_serve_off.stdout | default('') | length > 0
-         or k3s_tailscale_serve_off.stderr | default('') | length > 0)
-  failed_when: false
-
 - name: Restart k3s to pick up server config
   when:
     - k3s_server_config.changed or k3s_registries.changed

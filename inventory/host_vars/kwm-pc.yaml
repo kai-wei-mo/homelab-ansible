@@ -1,12 +1,11 @@
 ---
-# Keep WSL on the tailnet, but do not use it as an exit node.
+# wsl exit node is not reliable
 tailscale_advertise_exit_node: false
 
-# The Windows NVIDIA driver exposes CUDA to WSL; this enables GPU containers.
+# the windows nvidia driver exposes CUDA to WSL
 nvidia_container_toolkit_enabled: true
 
-# Future k3s GPU worker: add this host to inventory k3s_agents and uncomment
-# the labels. GPU scheduling under WSL also needs a /dev/dxg-compatible
+# GPU scheduling under WSL also needs a /dev/dxg-compatible
 # device plugin.
 #
 # k3s_node_labels:
@@ -23,5 +22,3 @@ nvidia_container_toolkit_enabled: true
 #   - chaewon.nvlink=false
 #   - chaewon.container-runtime=nvidia
 #   - chaewon.workload=gpu-training
-# To remove only the WSL guest from the tailnet:
-# tailscale_host_enabled: false

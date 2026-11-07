@@ -1,5 +1,4 @@
 ---
-# Install ZSH
 - name: Install ZSH
   apt:
     name: zsh

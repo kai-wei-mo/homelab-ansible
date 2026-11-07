@@ -1,7 +1,5 @@
 #!/bin/bash
 # Ansible managed — {{ ansible_managed }}
-# Fail-closed egress: only WireGuard (plus explicit local/tailnet exceptions)
-# may leave this host for the public internet.
 set -euo pipefail
 
 IFACE="{{ wireguard_interface }}"
@@ -70,7 +68,6 @@ delete_chain() {
 build_out4() {
   flush_chain iptables "${CHAIN_OUT}"
 
-  # Established/related always ok (return traffic, DHCP renewals mid-flow, etc.).
   iptables -A "${CHAIN_OUT}" -m conntrack --ctstate ESTABLISHED,RELATED -j RETURN
 
   local iface
@@ -83,15 +80,8 @@ build_out4() {
     iptables -A "${CHAIN_OUT}" -d "${cidr}" -j RETURN
   done
 
-  # Encrypted WireGuard packets to the peer (fwmark set by wg-quick), and
-  # Tailscale packets which share the same historical mark value.
-  local mark
-  mark="$(wg show "${IFACE}" fwmark 2>/dev/null || true)"
-  if [[ -n "${mark}" && "${mark}" != "off" ]]; then
-    iptables -A "${CHAIN_OUT}" -m mark --mark "${mark}" -j RETURN
-  fi
+  iptables -A "${CHAIN_OUT}" -m mark --mark "{{ wireguard_fwmark }}" -j RETURN
 
-  # Bootstrap / reconnect path even if fwmark is temporarily unavailable.
   if [[ -n "${ENDPOINT_HOST}" ]]; then
     iptables -A "${CHAIN_OUT}" -d "${ENDPOINT_HOST}" -p udp -j RETURN
   fi
@@ -117,7 +107,6 @@ build_fwd4() {
     iptables -A "${CHAIN_FWD}" -s "${cidr}" -j RETURN
   done
 
-  # Anything forwarded toward the public internet must leave via wg0 (above).
   iptables -A "${CHAIN_FWD}" -j REJECT --reject-with icmp-admin-prohibited
   ensure_jump iptables FORWARD "${CHAIN_FWD}"
 }
@@ -137,11 +126,7 @@ build_out6() {
     ip6tables -A "${CHAIN_OUT6}" -d "${cidr}" -j RETURN
   done
 
-  local mark
-  mark="$(wg show "${IFACE}" fwmark 2>/dev/null || true)"
-  if [[ -n "${mark}" && "${mark}" != "off" ]]; then
-    ip6tables -A "${CHAIN_OUT6}" -m mark --mark "${mark}" -j RETURN
-  fi
+  ip6tables -A "${CHAIN_OUT6}" -m mark --mark "{{ wireguard_fwmark }}" -j RETURN
 
   ip6tables -A "${CHAIN_OUT6}" -j REJECT --reject-with icmp6-adm-prohibited
   ensure_jump ip6tables OUTPUT "${CHAIN_OUT6}"
@@ -175,9 +160,7 @@ start() {
   build_fwd6
 }
 
-stop() {
-  # Intentionally does NOT open the internet — only tears down our jumps/chains
-  # when the killswitch unit itself is disabled/stopped by an admin.
+disarm() {
   remove_jump iptables OUTPUT "${CHAIN_OUT}"
   remove_jump iptables FORWARD "${CHAIN_FWD}"
   remove_jump ip6tables OUTPUT "${CHAIN_OUT6}"
@@ -205,10 +188,10 @@ status() {
 
 case "${1:-}" in
   start|reload) start ;;
-  stop) stop ;;
+  disarm) disarm ;;
   status) status ;;
   *)
-    echo "Usage: $0 {start|stop|reload|status}" >&2
+    echo "Usage: $0 {start|disarm|reload|status}" >&2
     exit 1
     ;;
 esac

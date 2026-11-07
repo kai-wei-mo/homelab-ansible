@@ -2,15 +2,13 @@
 all:
   hosts:
     xps13-9350:
-      ansible_host: 192.168.86.90
+      ansible_host: 100.112.46.91
     mac-mini-i5:
       ansible_host: 192.168.86.91
     kwm-pc:
-      # we connect to the wsl2 ubuntu guest of this windows machine
       ansible_host: 192.168.86.100
     thinkcentre-m93p:
-      # not sticky dhcp bc i'm rarely in toronto
-      ansible_host: 10.0.0.8
+      ansible_host: 10.0.0.8  # no sticky dhcp bc i'm rarely in toronto
 
   children:
     k3s:
@@ -22,15 +20,12 @@ all:
           hosts:
             mac-mini-i5:
             thinkcentre-m93p:
-            # kwm-pc:  # Future GPU worker; see host_vars/kwm-pc.yaml.
+            # kwm-pc:  # future GPU worker
 
-    # Serves NFS + Samba shares.
     nas:
       hosts:
         xps13-9350:
 
-    # Runs cloudflared tunnel + WireGuard (Proton) client.
     vpn:
       hosts:
         xps13-9350:
-

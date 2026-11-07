@@ -1,5 +1,4 @@
 ---
-# Install jq
 - name: Install jq
   apt:
     name: jq

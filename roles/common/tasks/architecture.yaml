@@ -1,5 +1,4 @@
 ---
-# Set normalized architecture fact for use across all roles
 - name: Set normalized architecture
   set_fact:
     normalized_arch: >-

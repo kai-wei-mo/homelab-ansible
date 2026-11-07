@@ -1,6 +1,4 @@
 ---
-# Install Prometheus Node Exporter
-
 - name: Desired node_exporter version
   set_fact:
     node_exporter_version: "1.10.2"

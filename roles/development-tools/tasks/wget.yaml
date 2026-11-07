@@ -1,5 +1,4 @@
 ---
-# Install wget
 - name: Install wget
   apt:
     name: wget

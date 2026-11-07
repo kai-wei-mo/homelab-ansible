@@ -1,5 +1,4 @@
 ---
-# Install Oh My ZSH
 - name: Check if Oh My ZSH is installed
   stat:
     path: "{{ ansible_facts['env']['HOME'] }}/.oh-my-zsh"
@@ -22,7 +21,6 @@
     state: absent
   when: not oh_my_zsh_installed.stat.exists
 
-# Install additional plugins
 - name: Create custom plugins directory
   file:
     path: "{{ ansible_facts['env']['HOME'] }}/.oh-my-zsh/custom/plugins"
@@ -53,12 +51,10 @@
     regexp: "^plugins="
     line: "plugins=(git docker docker-compose kubectl helm terraform zsh-autosuggestions zsh-syntax-highlighting)"
 
-# Configure plugin settings
 - name: Add plugin configuration
   blockinfile:
     path: "{{ ansible_facts['env']['HOME'] }}/.zshrc"
     block: |
-      # Plugin configuration
       ZSH_AUTOSUGGEST_STRATEGY=(history completion)
       ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
       ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets pattern cursor)

@@ -1,5 +1,4 @@
 ---
-# Docker Installation
 - name: Ensure apt keyring directory exists
   file:
     path: /etc/apt/keyrings

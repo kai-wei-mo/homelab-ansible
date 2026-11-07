@@ -1,7 +1,4 @@
 ---
-# Hosts in the `vpn` group: WireGuard (Proton) client.
-
-# --- WireGuard (Proton, qbittorrent2 profile, US-IL#927, NAT-PMP on) ---
 wireguard_host_enabled: true
 wireguard_private_key: "{{ vault_wireguard_private_key }}"
 wireguard_address: "{{ vault_wireguard_address }}"
@@ -9,7 +6,6 @@ wireguard_dns: "{{ vault_wireguard_dns }}"
 wireguard_peer_public_key: "{{ vault_wireguard_peer_public_key }}"
 wireguard_peer_endpoint: "{{ vault_wireguard_peer_endpoint }}"
 
-# Fail closed: reject internet egress that is not via wg0 (see role README).
 wireguard_killswitch_enabled: true
 wireguard_verify_egress: true
 wireguard_killswitch_allowed_cidrs_v4:

@@ -10,8 +10,7 @@ Type=oneshot
 RemainAfterExit=yes
 ExecStart=/etc/wireguard/killswitch.sh start
 ExecReload=/etc/wireguard/killswitch.sh reload
-# Do NOT clear rules on unit stop/restart — stay fail-closed across wg-quick
-# flaps. To intentionally disable: /etc/wireguard/killswitch.sh stop
+ExecStop=/bin/true
 
 [Install]
 WantedBy=multi-user.target
