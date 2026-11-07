@@ -6,13 +6,13 @@ all:
     mac-mini-i5:
       ansible_host: 192.168.86.91
     kwm-pc:
-      # Windows host; Ansible connects only to its WSL2 Ubuntu guest.
+      # we connect to the wsl2 ubuntu guest of this windows machine
       ansible_host: 192.168.86.100
-    # thinkcentre-m93p:
-    #   ansible_host: 192.168.86.92
+    thinkcentre-m93p:
+      # not sticky dhcp bc i'm rarely in toronto
+      ansible_host: 10.0.0.8
 
   children:
-    # k3s cluster. Servers run the API + Argo CD; agents are workers.
     k3s:
       children:
         k3s_servers:
@@ -21,6 +21,7 @@ all:
         k3s_agents:
           hosts:
             mac-mini-i5:
+            thinkcentre-m93p:
             # kwm-pc:  # Future GPU worker; see host_vars/kwm-pc.yaml.
 
     # Serves NFS + Samba shares.

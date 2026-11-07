@@ -1,1 +1,12 @@
 ---
+k3s_server_url: "https://100.112.46.91:16443"
+k3s_node_ip: "100.90.73.64"
+
+k3s_node_labels:
+  - chaewon.hardware=thinkcentre-m93p
+  - chaewon.os-version=24.04
+  - chaewon.power-restore=ac-on
+  - availability=intermittent
+
+k3s_node_taints:
+  - availability=intermittent:NoSchedule  # Kasa power-cycled
