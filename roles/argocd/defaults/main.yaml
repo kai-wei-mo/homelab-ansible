@@ -6,3 +6,6 @@ argocd_core_infra_repo_url: https://github.com/kai-wei-mo/homelab-core-infra.git
 argocd_admin_password_bcrypt: ""
 
 argocd_repo_github_pat: ""
+
+argocd_chart_version: "9.2.2"
+argocd_app_version: "v3.2.3"

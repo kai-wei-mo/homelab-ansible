@@ -1,5 +1,5 @@
 {% if k3s_role == 'server' %}
-write-kubeconfig-mode: "644"
+write-kubeconfig-mode: "600"
 {% if k3s_tls_sans_effective | default([]) | length > 0 %}
 tls-san:
 {% for san in k3s_tls_sans_effective %}

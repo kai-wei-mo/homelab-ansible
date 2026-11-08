@@ -67,12 +67,14 @@
             + (['--accept-routes'] if tailscale_accept_routes | bool else [])
             + (tailscale_extra_up_args.split() if tailscale_extra_up_args | length > 0 else [])
           }}
+      no_log: true
 
     - name: Join tailnet
       ansible.builtin.command:
         argv: "{{ tailscale_up_argv }}"
       register: tailscale_up
       changed_when: tailscale_up.rc == 0 and 'Success' in tailscale_up.stdout
+      no_log: true
 
     - name: Expose k3s apiserver to tailnet via Tailscale Serve
       when: "'k3s' in group_names"

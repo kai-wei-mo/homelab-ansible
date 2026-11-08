@@ -23,15 +23,15 @@
     state: present
     src: "{{ item }}"
   loop:
-    - https://raw.githubusercontent.com/argoproj/argo-cd/v3.2.3/manifests/crds/application-crd.yaml
-    - https://raw.githubusercontent.com/argoproj/argo-cd/v3.2.3/manifests/crds/applicationset-crd.yaml
-    - https://raw.githubusercontent.com/argoproj/argo-cd/v3.2.3/manifests/crds/appproject-crd.yaml
+    - "https://raw.githubusercontent.com/argoproj/argo-cd/{{ argocd_app_version }}/manifests/crds/application-crd.yaml"
+    - "https://raw.githubusercontent.com/argoproj/argo-cd/{{ argocd_app_version }}/manifests/crds/applicationset-crd.yaml"
+    - "https://raw.githubusercontent.com/argoproj/argo-cd/{{ argocd_app_version }}/manifests/crds/appproject-crd.yaml"
 
 - name: Install / upgrade Argo CD
   kubernetes.core.helm:
     name: argocd
     chart_ref: argo/argo-cd
-    chart_version: "9.2.2"
+    chart_version: "{{ argocd_chart_version }}"
     release_namespace: argocd
     create_namespace: false
     values: "{{ lookup('template', 'values.yaml.j2') | from_yaml }}"
@@ -39,12 +39,14 @@
     timeout: 10m
     state: present
     kubeconfig: "{{ k3s_kubeconfig }}"
+  no_log: true
 
 - name: Create GitHub token secret
   kubernetes.core.k8s:
     state: present
     definition: "{{ lookup('template', 'core-infra-repo-secret.yaml.j2') | from_yaml }}"
     kubeconfig: "{{ k3s_kubeconfig }}"
+  no_log: true
 
 - name: Deploy GitHub Application
   kubernetes.core.k8s:

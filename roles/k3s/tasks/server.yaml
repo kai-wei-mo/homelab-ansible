@@ -89,6 +89,13 @@
   args:
     creates: /usr/local/bin/k3s
 
+- name: Restrict kubeconfig permissions
+  ansible.builtin.file:
+    path: /etc/rancher/k3s/k3s.yaml
+    owner: root
+    group: root
+    mode: "0600"
+
 - name: Restart k3s to pick up server config
   when:
     - k3s_server_config.changed or k3s_registries.changed
