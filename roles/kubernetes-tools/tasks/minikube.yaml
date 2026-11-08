@@ -1,7 +1,17 @@
 ---
 - name: Download Minikube
-  get_url:
-    url: https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+  ansible.builtin.include_role:
+    name: common
+    tasks_from: fetch-url
+  vars:
+    fetch_url: "https://github.com/kubernetes/minikube/releases/download/{{ minikube_version }}/minikube-linux-{{ normalized_arch }}"
+    fetch_dest: "/tmp/minikube-{{ minikube_version }}"
+    fetch_checksum: "{{ minikube_checksums[normalized_arch] }}"
+    fetch_mode: "0755"
+
+- name: Install Minikube binary
+  ansible.builtin.copy:
+    src: "/tmp/minikube-{{ minikube_version }}"
     dest: /usr/local/bin/minikube
     mode: "0755"
-  become: true
+    remote_src: true

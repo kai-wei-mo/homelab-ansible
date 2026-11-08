@@ -64,10 +64,28 @@
   no_log: true
   register: k3s_registries
 
+- name: Ensure k3s install script directory exists
+  ansible.builtin.file:
+    path: /usr/local/src
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Download pinned k3s install script
+  ansible.builtin.include_role:
+    name: common
+    tasks_from: fetch-url
+  vars:
+    fetch_url: "{{ k3s_install_script_url }}"
+    fetch_dest: /usr/local/src/k3s-install.sh
+    fetch_checksum: "{{ k3s_install_script_checksum }}"
+    fetch_mode: "0755"
+
 - name: Install k3s
-  ansible.builtin.shell: |
-    curl -sfL https://get.k3s.io | sh -s - \
-      --write-kubeconfig-mode 644
+  ansible.builtin.command:
+    argv:
+      - /usr/local/src/k3s-install.sh
   args:
     creates: /usr/local/bin/k3s
 

@@ -1,7 +1,21 @@
 ---
+- name: Set Docker Compose architecture
+  ansible.builtin.set_fact:
+    docker_compose_arch: "{{ docker_compose_arch_map[normalized_arch] }}"
+
 - name: Download Docker Compose
-  get_url:
-    url: https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64
+  ansible.builtin.include_role:
+    name: common
+    tasks_from: fetch-url
+  vars:
+    fetch_url: "https://github.com/docker/compose/releases/download/{{ docker_compose_version }}/docker-compose-linux-{{ docker_compose_arch }}"
+    fetch_dest: "/tmp/docker-compose-{{ docker_compose_version }}"
+    fetch_checksum: "{{ docker_compose_checksums[docker_compose_arch] }}"
+    fetch_mode: "0755"
+
+- name: Install Docker Compose binary
+  ansible.builtin.copy:
+    src: "/tmp/docker-compose-{{ docker_compose_version }}"
     dest: /usr/local/bin/docker-compose
     mode: "0755"
-  become: true
+    remote_src: true

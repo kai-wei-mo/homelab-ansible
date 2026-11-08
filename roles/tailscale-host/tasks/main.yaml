@@ -10,13 +10,43 @@
           Set vault_tailscale_auth_key in inventory/group_vars/all/vault.yaml
           (ansible-vault edit inventory/group_vars/all/vault.yaml).
 
-    - name: Install Tailscale
-      ansible.builtin.shell: |
-        set -euo pipefail
-        curl -fsSL https://tailscale.com/install.sh | sh
-      args:
-        creates: /usr/bin/tailscale
-        executable: /bin/bash
+    - name: Ensure keyring directory exists
+      ansible.builtin.file:
+        path: /usr/share/keyrings
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Install Tailscale repository key
+      ansible.builtin.get_url:
+        url: "https://pkgs.tailscale.com/stable/{{ ansible_facts['distribution'] | lower }}/{{ ansible_facts['distribution_release'] }}.noarmor.gpg"
+        dest: /usr/share/keyrings/tailscale-archive-keyring.gpg
+        owner: root
+        group: root
+        mode: "0644"
+        checksum: "{{ tailscale_apt_keyring_checksum }}"
+
+    - name: Configure Tailscale apt source
+      ansible.builtin.copy:
+        dest: /etc/apt/sources.list.d/tailscale.list
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          deb [signed-by=/usr/share/keyrings/tailscale-archive-keyring.gpg] https://pkgs.tailscale.com/stable/{{ ansible_facts['distribution'] | lower }} {{ ansible_facts['distribution_release'] }} main
+
+    - name: Remove conflicting Tailscale keyring copy
+      ansible.builtin.file:
+        path: /etc/apt/keyrings/tailscale-archive-keyring.gpg
+        state: absent
+
+    - name: Install pinned Tailscale package
+      ansible.builtin.apt:
+        name: "tailscale={{ tailscale_version }}*"
+        state: present
+        update_cache: true
+        allow_downgrades: true
 
     - name: Enable and start tailscaled
       ansible.builtin.systemd:

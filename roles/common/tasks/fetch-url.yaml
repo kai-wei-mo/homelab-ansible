@@ -1,0 +1,25 @@
+---
+- name: "Download {{ fetch_dest | basename }}"
+  ansible.builtin.shell: |
+    set -euo pipefail
+    expected="{{ fetch_checksum | regex_replace('^sha256:', '') }}"
+    dest="{{ fetch_dest }}"
+    url="{{ fetch_url }}"
+    for attempt in 1 2 3 4 5; do
+      curl --fail --silent --show-error --location \
+        --retry 2 --retry-all-errors --retry-delay 2 \
+        --connect-timeout 30 --continue-at - \
+        --output "${dest}" "${url}" || true
+      if [[ -f "${dest}" ]] && echo "${expected}  ${dest}" | sha256sum --check --status; then
+        chmod "{{ fetch_mode | default('0644') }}" "${dest}"
+        exit 0
+      fi
+      rm -f "${dest}"
+      sleep 2
+    done
+    echo "checksum mismatch or incomplete download for ${url}" >&2
+    exit 1
+  args:
+    executable: /bin/bash
+  register: fetch_url_result
+  changed_when: fetch_url_result.rc == 0

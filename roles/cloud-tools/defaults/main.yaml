@@ -1,0 +1,7 @@
+---
+terraform_version: "1.17.3"
+
+awscli_version: "2.43.2"
+awscli_checksums:
+  x86_64: sha256:2202f3325020120d15bb607616addab35844abc415ed948a325aa8d6b634b705
+  aarch64: sha256:52e04e8ca1543c04096cbea59e5cad719b7f3fbefe78745ada59eab35cee1a04

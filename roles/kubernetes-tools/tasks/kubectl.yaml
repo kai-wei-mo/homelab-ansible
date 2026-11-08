@@ -1,13 +1,17 @@
 ---
-- name: Get latest stable kubectl version
-  uri:
-    url: https://dl.k8s.io/release/stable.txt
-    return_content: yes
-  register: kubectl_stable_version
-
 - name: Download kubectl binary
-  get_url:
-    url: "https://dl.k8s.io/release/{{ kubectl_stable_version.content | trim }}/bin/linux/amd64/kubectl"
+  ansible.builtin.include_role:
+    name: common
+    tasks_from: fetch-url
+  vars:
+    fetch_url: "https://dl.k8s.io/release/{{ kubectl_version }}/bin/linux/{{ normalized_arch }}/kubectl"
+    fetch_dest: "/tmp/kubectl-{{ kubectl_version }}"
+    fetch_checksum: "{{ kubectl_checksums[normalized_arch] }}"
+    fetch_mode: "0755"
+
+- name: Install kubectl binary
+  ansible.builtin.copy:
+    src: "/tmp/kubectl-{{ kubectl_version }}"
     dest: /usr/local/bin/kubectl
     mode: "0755"
-  become: true
+    remote_src: true
