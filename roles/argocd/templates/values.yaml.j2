@@ -1,6 +1,15 @@
 configs:
   cm:
     url: {{ argocd_url }}
+    accounts.mcp: apiKey
+  rbac:
+    policy.csv: |
+      p, role:mcp, applications, get, */*, allow
+      p, role:mcp, clusters, get, *, allow
+      p, role:mcp, projects, get, *, allow
+      p, role:mcp, repositories, get, *, allow
+      p, role:mcp, logs, get, */*, allow
+      g, mcp, role:mcp
   secret:
     argocdServerAdminPassword: "{{ argocd_admin_password_bcrypt }}"
 
