@@ -13,6 +13,21 @@ configs:
   secret:
     argocdServerAdminPassword: "{{ argocd_admin_password_bcrypt }}"
 
+global:
+  image:
+    repository: quay.io/argoproj/argocd
+    tag: "{{ argocd_app_version }}@sha256:9ab6baab65a6b283044a7d7b7dbe50f589564de9c8898d67c77d84b2b5df46bc"
+
+dex:
+  image:
+    repository: ghcr.io/dexidp/dex
+    tag: "v2.44.0@sha256:5d0656fce7d453c0e3b2706abf40c0d0ce5b371fb0b73b3cf714d05f35fa5f86"
+
+redis:
+  image:
+    repository: ecr-public.aws.com/docker/library/redis
+    tag: "8.2.2-alpine@sha256:59b6e694653476de2c992937ebe1c64182af4728e54bb49e9b7a6c26614d8933"
+
 server:
   service:
     type: ClusterIP
