@@ -8,6 +8,7 @@ k3s_traefik_external_ips:
 k3s_node_labels:
   - chaewon.io/capacity-type=on-demand
   - chaewon.io/disk=seagate
+  - chaewon.io/egress=proton-vpn
   - chaewon.io/machine=xps13-9350
   - topology.kubernetes.io/region=usa
   - topology.kubernetes.io/zone=chicago
