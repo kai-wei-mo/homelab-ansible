@@ -9,16 +9,20 @@ nvidia_container_toolkit_enabled: true
 # device plugin.
 #
 # k3s_node_labels:
-#   - chaewon.hardware=kwm-pc
-#   - chaewon.os-version=24.04-wsl2
-#   - chaewon.gpu=true
-#   - chaewon.gpu-vendor=nvidia
-#   - chaewon.gpu-count=1
-#   - chaewon.gpu-arch=ampere
-#   - chaewon.gpu-compute-capability=8.6
-#   - chaewon.cuda-major=12
-#   - chaewon.tensor-cores=gen3
-#   - chaewon.gpu-precisions=fp32-tf32-fp16-bf16-int8
-#   - chaewon.nvlink=false
-#   - chaewon.container-runtime=nvidia
-#   - chaewon.workload=gpu-training
+#   - chaewon.io/capacity-type=spot
+#   - chaewon.io/container-runtime=nvidia
+#   - chaewon.io/cuda-major=12
+#   - chaewon.io/gpu=true
+#   - chaewon.io/gpu-arch=ampere
+#   - chaewon.io/gpu-compute-capability=8.6
+#   - chaewon.io/gpu-count=1
+#   - chaewon.io/gpu-precisions=fp32-tf32-fp16-bf16-int8
+#   - chaewon.io/gpu-vendor=nvidia
+#   - chaewon.io/machine=kwm-pc
+#   - chaewon.io/nvlink=false
+#   - chaewon.io/tensor-cores=gen3
+#   - chaewon.io/workload=gpu-training
+#   - topology.kubernetes.io/region=usa
+#   - topology.kubernetes.io/zone=chicago
+# k3s_node_taints:
+#   - chaewon.io/capacity-type=spot:NoSchedule

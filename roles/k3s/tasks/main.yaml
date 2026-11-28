@@ -3,9 +3,26 @@
   ansible.builtin.set_fact:
     k3s_role: "{{ 'server' if inventory_hostname in (groups['k3s_servers'] | default([])) else 'agent' }}"
 
-- name: Combine common and host k3s node labels
+- name: Derive OS labels from Ansible facts
   ansible.builtin.set_fact:
-    k3s_node_labels_effective: "{{ (k3s_common_node_labels | default([])) + (k3s_node_labels | default([])) }}"
+    k3s_os_node_labels:
+      - "chaewon.io/os={{ ansible_distribution | lower }}"
+      - "chaewon.io/os-version={{
+          (
+            (ansible_lsb.description | default('') | regex_search('(\\d+\\.\\d+(?:\\.\\d+)?)'))
+            | default(ansible_distribution_version, true)
+          )
+        }}"
+
+- name: Combine common, OS, and host k3s node labels
+  ansible.builtin.set_fact:
+    k3s_node_labels_effective: "{{
+      (
+        (k3s_common_node_labels | default([]))
+        + (k3s_os_node_labels | default([]))
+        + (k3s_node_labels | default([]))
+      ) | sort
+    }}"
 
 - name: Include k3s server tasks
   ansible.builtin.include_tasks: server.yaml

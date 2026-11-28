@@ -1,4 +1,6 @@
 ---
 k3s_node_labels:
-  - chaewon.hardware=mac-mini-i5
-  - chaewon.os-version=24.04
+  - chaewon.io/capacity-type=on-demand
+  - chaewon.io/machine=mac-mini-i5
+  - topology.kubernetes.io/region=usa
+  - topology.kubernetes.io/zone=chicago
